@@ -55,6 +55,8 @@ addHook("MobjThinker", function(mo)
     P_MoveMobjGroup(mo)
 end, MT_SKULLBOX)
 ```
+(You may also place this function inside of a state action instead of a thinkframe)
+
 Running the game with only this thinkframe will not display anything yet (or throw an error?)
 
 Create a _MobjSpawn_ hook now. This is where you will be setting up your sprite group.
