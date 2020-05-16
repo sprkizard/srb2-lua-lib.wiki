@@ -123,6 +123,7 @@ P_CreateMobjGroup(mo, {
 If you start the game with your map, the box sprite-group will be completed!
 ![Completed box](https://i.imgur.com/fK3y7KT.png)
 
+The completed WAD can be downloaded [(here)](https://github.com/sprkizard/srb2-lua-lib/blob/master/Examples/SpriteGroupExample.wad)
 
 
 TODO: make this more readable, jeez...
