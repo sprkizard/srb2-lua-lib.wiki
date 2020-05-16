@@ -85,6 +85,8 @@ P_CreateMobjGroup(mo, {
     {mobj = P_SpawnMobj(mo.x, mo.y, mo.z, MT_SKULLBOXFRONT), offset = {x = 32, y = 32, z = 0}, angle = 90, rotation = 0},
 })
 ```
+![Front-side display in-game](https://i.imgur.com/2ZfVjce.png)
+
 
 Repeat this step to add the back-side, except setting the table _offset_ to -32 and keeping _angle_ as 90.
 ```
@@ -94,6 +96,9 @@ P_CreateMobjGroup(mo, {
 })
 ```
 (_offset_ can be kept as 32, with _angle_ set to 270 and _rotation_ set to 180 to achieve the same result)
+![Back and front sides display in-game](https://i.imgur.com/FirvKqj.png)
+
+
 
 For the sides of the box, we need to rotate the group item to be on the side of the reference mobj. The _rotation_ variable is used to rotate the item around the reference mobj relative to its facing angle.
 Set the rotation to 90 to have it placed directly to the left (?) of the reference:
@@ -113,9 +118,8 @@ P_CreateMobjGroup(mo, {
     {mobj = P_SpawnMobj(mo.x, mo.y, mo.z, MT_SKULLBOXSIDE), offset = {x = -16, y = -16, z = 0}, angle = 0, rotation = 90},
 })
 ```
-
-If you run the game again, the box will be completed!
-
+If you start the game with your map, the box sprite-group will be completed!
+![Completed box](https://i.imgur.com/fK3y7KT.png)
 
 
 
