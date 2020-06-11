@@ -12,6 +12,6 @@ To save a file you need to supply both a filename and table:
 `I_WriteSaveFile("save.dat", GlobalTable)`
 
 To read a file you need to return the file back to the table itself:
-`GlobalTable = I_ReadSaveFile("save.dat")
+`GlobalTable = I_ReadSaveFile("save.dat")`
 
 Now you can easily save game data using I/O! (... the same as using one of hundreds of the same asset from unity's asset store)
