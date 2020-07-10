@@ -49,10 +49,10 @@ Now that your objects are freeslotted, open a new empty map and place your objec
 
 Once that is finished, we can begin building an actual sprite group. 
 
-Start by making a _MobjThinker_ hook with your object, then place **P_UpdateSpriteGroup()** inside of the hook:
+Start by making a _MobjThinker_ hook with your object, then place **P_UpdateSpriteMdl()** inside of the hook:
 ```
 addHook("MobjThinker", function(mo)
-    P_MoveMobjGroup(mo)
+    P_UpdateSpriteMdl(mo)
 end, MT_SKULLBOX)
 ```
 (You may also place this function inside of a state action instead of a thinkframe)
@@ -67,15 +67,15 @@ end, MT_SKULLBOX)
 ```
 (You can choose to use _MobjSpawn_ or another way to build the group for more advanced purposes, but this is the most simple way to create an object specifically made for it.)
 
-To start displaying anything at all, you will need to call `P_CreateMobjGroup` with its arguments filled- where 'mo' is the mobj you are setting it to:
+To start displaying anything at all, you will need to call `P_BuildSpriteMdl()` with its arguments filled- where 'mo' is the mobj you are setting it to:
 ```
-P_CreateMobjGroup(mo, {...})
+P_BuildSpriteMdl(mo, {...})
 ```
 In order for the game to properly form a sprite group, the following table **must** contain the index 'mobj', and must not be named any other way.
 
 To start, we will fill in the front mobj:
 ```
-P_CreateMobjGroup(mo, {
+P_BuildSpriteMdl(mo, {
     {mobj = P_SpawnMobj(mo.x, mo.y, mo.z, MT_SKULLBOXFRONT},
 })
 ```
@@ -83,7 +83,7 @@ Without any other properties such as _offset_, _angle_, or _rotation_, the defau
 
 To offset the front of the box, we want to set the offset x and y to 32 (merge these later maybe?), and leave out rotation or set it to 0. Since our object is a papersprite, its angle needs to be set to 90 for the front of it to be facing the correct way.
 ```
-P_CreateMobjGroup(mo, {
+P_BuildSpriteMdl(mo, {
     {mobj = P_SpawnMobj(mo.x, mo.y, mo.z, MT_SKULLBOXFRONT), offset = {x = 32, y = 32, z = 0}, angle = 90, rotation = 0},
 })
 ```
@@ -92,7 +92,7 @@ P_CreateMobjGroup(mo, {
 
 Repeat this step to add the back-side, except setting the table _offset_ to -32 and keeping _angle_ as 90.
 ```
-P_CreateMobjGroup(mo, {
+P_BuildSpriteMdl(mo, {
     {mobj = P_SpawnMobj(mo.x, mo.y, mo.z, MT_SKULLBOXFRONT), offset = {x = 32, y = 32, z = 0}, angle = 90, rotation = 0},
     {mobj = P_SpawnMobj(mo.x, mo.y, mo.z, MT_SKULLBOXFRONT), offset = {x = -32, y = -32, z = 0}, angle = 90, rotation = 0},
 })
@@ -105,7 +105,7 @@ P_CreateMobjGroup(mo, {
 For the sides of the box, we need to rotate the group item to be on the side of the reference mobj. The _rotation_ variable is used to rotate the item around the reference mobj relative to its facing angle.
 Set the rotation to 90 to have it placed directly to the left (?) of the reference:
 ```
-P_CreateMobjGroup(mo, {
+P_BuildSpriteMdl(mo, {
     {mobj = P_SpawnMobj(mo.x, mo.y, mo.z, MT_SKULLBOXFRONT), offset = {x = 32, y = 32, z = 0}, angle = 90, rotation = 0},
     {mobj = P_SpawnMobj(mo.x, mo.y, mo.z, MT_SKULLBOXFRONT), offset = {x = -32, y = -32, z = 0}, angle = 90, rotation = 0},
     {mobj = P_SpawnMobj(mo.x, mo.y, mo.z, MT_SKULLBOXSIDE), offset = {x = 16, y = 16, z = 0}, angle = 0, rotation = 90},
@@ -113,7 +113,7 @@ P_CreateMobjGroup(mo, {
 ```
 Repeat for the opposite side reversing the offset. Or, you can set angle to 180, and rotation to -90.
 ```
-P_CreateMobjGroup(mo, {
+P_BuildSpriteMdl(mo, {
     {mobj = P_SpawnMobj(mo.x, mo.y, mo.z, MT_SKULLBOXFRONT), offset = {x = 32, y = 32, z = 0}, angle = 90, rotation = 0},
     {mobj = P_SpawnMobj(mo.x, mo.y, mo.z, MT_SKULLBOXFRONT), offset = {x = -32, y = -32, z = 0}, angle = 90, rotation = 0},
     {mobj = P_SpawnMobj(mo.x, mo.y, mo.z, MT_SKULLBOXSIDE), offset = {x = 16, y = 16, z = 0}, angle = 0, rotation = 90},'
